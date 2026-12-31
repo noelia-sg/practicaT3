@@ -1,0 +1,298 @@
+﻿Programación 1º DAM       Curso 26/27 
+
+Tema 3 – Práctica 
+El guion de prácticas debe resolverse sobre un proyecto denominado practica3_[nombre]. 
+Deberá entregarse en un comprimido en un fichero .zip con el proyecto al completo.  
+
+1. (2) Al hilo de la práctica anterior, crea una clase Nave que contenga los siguientes 
+atributos y métodos. 
+
+• Atributos 
+o Una cadena de caracteres nombre que represente el nombre de la Nave. 
+o Un entero combustibleMax que almacene la cantidad máxima de 
+
+combustible de la Nave. 
+o Un entero combustibleAct que almacene la cantidad actual de 
+
+combustible de la Nave. 
+o Un entero numMotores que almacene la cantidad de motores de la nave.  
+o Un double potencia que represente la potencia del conjunto de los 
+
+motores de la Nave. 
+• Métodos 
+
+o Getters y setters para todos los atributos. 
+o En los setters de los atributos, ten en cuenta las siguientes restricciones: 
+
+§ El nombre no puede estar vacío, tener menos de dos caracteres o 
+contener la cadena “Enterprise” ni “Halcón Milenario” por 
+motivos de copyright. 
+
+§ Ni combustibleMax ni los numMotores pueden ser inferiores a 
+0. 
+
+§ El valor máximo de numMotores es de 8, y el del 
+combustibleMax es de 1000. 
+
+§ El valor de combustibleAct no puede ser superior al de 
+combustibleMax. 
+
+o Un método repostarCombustible(int gas) que sume la cantidad recibida 
+por parámetros a los puntos de combustible actual hasta un máximo de 
+combustibleMax. 
+
+o Un método modificarPotencia(int cantidad, String tipo) que aumente o 
+disminuya la potencia en la cantidad recibida como parámetro entero 
+
+1 
+
+
+
+Programación 1º DAM       Curso 26/27 
+
+entero en función de la modificación tipo también recibida por 
+parámetros.  
+
+o Un método calcularDistancia() que devuelva un entero con la distancia 
+en años luz que pueda recorrer la nave de acuerdo con las siguientes 
+reglas: 
+
+§ Cada nivel de potencia permite recorrer un año luz por cada 
+cinco unidades de combustible hasta que este se acabe. Cada 
+nivel de potencia duplica los años luz recorridos pero también el 
+combustible gastado. 
+
+§ Cada par de motores activos aumenta en uno los años luz 
+recorridos, pero también en diez las unidades de combustible 
+gastados. 
+
+o Un método aptaParaVuelo() que compruebe si la nave puede volar 
+(verificando que tiene un valor de combustible actual y una potencia 
+superior a 0) y devuelva true si es así. 
+
+ 
+2. (2) También deberá recrearse el Planeta tal como se planteó en la práctica anterior, con 
+
+el siguiente listado de atributos y métodos: 
+
+• Atributos 
+o Una cadena de caracteres nombre que almacene el nombre del Planeta. 
+o Un String elementoPrincipal que designe cuál es el elemento más 
+
+común del Planeta. 
+o Una cadena de caracteres categoría que represente el tipo de Planeta. 
+o Un double distanciaSol que represente a cuantos años luz está el Sistema 
+
+Solar del Planeta. 
+• Métodos 
+
+o Getters para todos los atributos y setters para todos menos la categoría. 
+o En los setters de los atributos, ten en cuenta las siguientes restricciones: 
+
+§ El nombre del Planeta no puede estar vacío ni contener espacios. 
+§ El valor de categoría tiene que contener uno de estos valores 
+
+para darse por válido: Terrestre, Gaseoso, Gigante helado, 
+Enano. Respeta las mayúsculas donde corresponda. 
+
+2 
+
+
+
+Programación 1º DAM       Curso 26/27 
+
+§ El valor de elementoPrincipal tiene que contener uno de estos 
+valores para darse por válido: Carbono, Hidrógeno, Nitrógeno. 
+Estos elementos pueden escribirse por completo o por su 
+abreviatura (C, H, N, respectivamente). 
+
+o Un método asignarCategoría() que, dependiendo del valor del 
+elementoPrincipal, tenga los valores correspondientes: 
+
+§ Si está compuesto de Carbono, se le asigna Terrestre o Enano. 
+Ayúdate de un número aleatorio para que haya una probabilidad 
+del 20% de que el Planeta sea Enano y un 80% de que sea 
+Terrestre. 
+
+§ Si está compuesto de Hidrógeno, se le asigna Gigante helado. 
+§ Si está compuesto de Nitrógeno, se le asigna Gaseoso. 
+
+o Un método computarOrbita() que, dependiendo de la categoría, 
+devuelva un entero con el desvío de los años luz de distancia al Sistema 
+Solar correspondiente a la órbita: 
+
+§ Los Terrestres pueden estar entre -2 y 2 años luz de desvío. 
+§ Los Enanos pueden estar entre -1 y 3 años luz de desvío. 
+§ Los Gaseosos no sufren desvío por órbita. 
+§ Los Gigantes helados pueden estar entre -5 y 2 años luz de 
+
+desvío.  
+ 
+
+3. (2) Escribe una clase Evento que represente los posibles obstáculos que puede 
+encontrarse una Nave en su travesía de Planeta en Planeta. Todo Evento tiene las 
+siguientes características: 
+
+• Atributos 
+o Una cadena de caracteres tipo que representa la categoría a la que 
+
+pertenece el evento. 
+o Un entero perjuicio que almacene el valor con el que afectará a 
+
+determinadas características de la nave. 
+o Un decimal fracaso que contenga la posibilidad de que el evento no se 
+
+supere. 
+• Métodos 
+
+o Getter y setter para todos los atributos. 
+
+3 
+
+
+
+Programación 1º DAM       Curso 26/27 
+
+o Para los setters de los atributos, ten en cuenta las siguientes 
+restricciones: 
+
+§ Los tipos de Evento son los siguientes: Piratas, Tormenta solar, 
+Asteroide en ruta. 
+
+§ El perjuicio debe contener un valor entre 5 y 20. 
+§ La probabilidad de fracaso del Evento se representa como un 
+
+porcentaje entre 0.0% y 75.0%. 
+o Un método activaEvento() que obtenga un número aleatorio y, si éste es 
+
+menor que el porcentaje de fracaso de la trampa, devuelva el valor del 
+perjuicio. En caso contrario, devolverá 0. 
+
+ 
+4. (1,5) Escribe una clase Travesía que permita representar el trayecto de una Nave hacia 
+
+un Planeta. Considera la clase tiene los siguientes elementos: 
+• Atributos 
+
+o Un objeto nave de la clase Nave que represente al vehículo viajero. 
+o Un objeto destino de la clase Planeta que represente el sitio al que se 
+
+dirige la Nave. 
+• Métodos 
+
+o Un método inicializaNave(String nom, int combMax, int combAct, int 
+mot, int pot) que de un valor inicial a los atributos de nave utilizando sus 
+setters. 
+
+o Un método inicializaDestino (String nombre, int nivel, int pv, int atq, int 
+def) que repita lo anterior con c2. 
+
+o Un método planificarViaje() que compruebe si es posible que la nave 
+realice la Travesía hasta el destino seleccionado dados los valores que 
+tengan ambos objetos. 
+
+o Un método realizarViaje() que lleve a cabo la Travesía, reduciendo los 
+valores de combustible de la nave de forma coherente. 
+
+ 
+5. (1) Escribe constructores por defecto para cada una de las clases implementadas hasta 
+
+ahora: 
+• El constructor de Nave pondrá todos los valores enteros a 0 y la cadena de 
+
+caracteres se inicializará con la cadena vacía. 
+
+4 
+
+
+
+Programación 1º DAM       Curso 26/27 
+
+• El constructor de Planeta pondrá el nombre a “???”, el elemento principal a 
+“Nitrógeno” y la distancia a sol a 10. 
+
+• El constructor de Evento pondrá la categoría a cadena vacía y los valores 
+numéricos a 0. 
+
+• El constructor de Travesía llamará a los constructores por defecto de cada 
+objeto. 
+
+ 
+6. (1,5) Realiza las siguientes modificaciones a las clases implementadas: 
+
+• Evento 
+o Método eventoEncontrado(): se comprueba inicialmente si el evento se 
+
+activa, y si es así, se incurre en los siguientes efectos dependiendo de la 
+categoría del evento, anunciando los mensajes correspondientes por 
+pantalla: 
+
+§ Piratas: “¡Terribles piratas espaciales asaltan la [nombre Nave]! 
+[perjuicio Evento]/5 motores han resultado dañados”, 
+reduciendo la cantidad actual de motores aproximada al valor 
+entero más cercano (ejemplo: si perjuicio vale 10, se desactivan 
+10/5 = 2 motores). 
+
+§ Tormenta solar: “La [nombre Nave] se mete de lleno en una 
+tormenta solar, ralentizando su marcha.” Se reduce [perjuicio 
+Evento]/5 puntos la potencia actual de la nave. 
+
+§ Asteroide en ruta: “¡Un asteroide bloquea el paso [nombre 
+Nave]! Rodearlo requerirá un gasto extra de combustible.” Se 
+reduce [perjuicio Evento] el combustible actual de la Nave. 
+
+§ Si la trampa no se activa, se anunciará por pantalla 
+“Afortunadamente, la ¡[nombre Nave] escapó indemne!”. 
+
+• Planeta 
+o Añade un nuevo atributo evento de tipo Evento. 
+o Método generaEvento(String c, int p, double f) que inicialice el atributo 
+
+anterior. Además, ten en cuenta las siguientes restricciones según la 
+categoría del Planeta: 
+
+§ En los Enanos no es necesario modificar los parámetros. 
+
+5 
+
+
+
+Programación 1º DAM       Curso 26/27 
+
+§ En los Gaseosos, los eventos de Tormenta solar tienen un 10% 
+adicional de probabilidades de activarse. 
+
+§ En los Gigantes helados, los eventos de Piratas tienen 15% 
+adicional de probabilidades de activarse. 
+
+§ En los Terrestres, los eventos de Asteroides en ruta agotan 5 
+puntos adicionales de combustible. 
+
+• Travesía 
+o Método realizarExpedicion(Planeta intermedio, Planeta intermedio2). 
+
+Este formato de travesía requiere recorrer los planetas de la Travesía en 
+el siguiente orden: origen > intermedio > intermedio2 > destino. 
+Considera que el punto de origen no es necesario implementarlo, y que 
+la Nave inicia su viaje siempre desde el Sistema Solar. Ten en cuenta 
+que la expedición debe intentarse de la siguiente manera: 
+
+§ intermedio debe tener un valor menor del atributo distanciaSol 
+que intermedio2; de la misma manera, intermedio2 debe tener un 
+valor menor del atributo que destino. 
+
+§ La nave debe tener el combustible necesario para recorrer la 
+Travesía completa en condiciones normales, descontando 
+Eventos. Si no fuera el caso, no deberá dar comienzo la 
+expedición, emitiendo un mensaje de error por consola. 
+
+§ En cada planeta intermedio, deberá comprobarse si se activa su 
+evento correspondiente, y este afectará a la Nave según 
+corresponda.  
+
+§ Si la Nave completa la travesía, se emitirá un mensaje celebrando 
+el éxito de la operación. Si por el contrario, no puede llegar al 
+destino, emitirá el mensaje “La expedición fracasó 
+trágicamente…” 
+
+6
